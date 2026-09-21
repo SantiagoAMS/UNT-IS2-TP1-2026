@@ -57,7 +57,8 @@ def test_eliminar(self):
         prod3 = Producto("p3", 333, "c3")
 
         # Elimino sin haber agregado
-        self.assertFalse(tienda.eliminar_producto("p1"))
+        with self.assertRaise(ValueError):
+            tienda.eliminar_producto("p1")
 
         tienda.agregar_producto(prod1)
         tienda.agregar_producto(prod2)
@@ -65,7 +66,10 @@ def test_eliminar(self):
 
 
         # Elimino un producto inexistente, y luego dos existentes
-        self.assertFalse(tienda.eliminar_producto("p0"))    
+            #self.assertFalse(tienda.eliminar_producto("p0"))    
+        with self.assertRaise(ValueError):
+            tienda.eliminar_producto("p0")
+        
         self.assertTrue(tienda.eliminar_producto("p1"))
         self.assertTrue(tienda.eliminar_producto("p2"))
 

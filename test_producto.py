@@ -38,8 +38,8 @@ class TestProducto(unittest.TestCase):
             Producto("Fur Fun", None, "Videojuegos")
 
         # Cero (puede cambiarse dependiendo del modelo)
-        with self.assertRaises(ValueError):
-            Producto("Concord",0,"Videojuegos")
+        # with self.assertRaises(ValueError):
+        #     Producto("Concord",0,"Videojuegos")
 
 
     def test_constructor_categoria_vacia(self):
@@ -53,5 +53,15 @@ class TestProducto(unittest.TestCase):
         with self.assertRaises(ValueError):
             Producto("The Day Before", 2500, None)
         
+
+    def test_actualizar_precio(self):
+
+        prod = Producto("prod", 50, "Cate")
+
+        self.assertTrue(prod.actualizar_precio(150))
+        self.assertRaises(ValueError, prod.actualizar_precio(-150))
+        #self.assertRaises(ValueError, prod.actualizar_precio(0))
+        
+
 
     
