@@ -19,4 +19,12 @@ class Tienda:
                 self.inventario.remove(producto) 
                 return True 
         raise ValueError(f"Producto \"{nombre}\" no encontrado.")
-        #return False 
+# ==================================================================
+# PUNTO 3
+# ==================================================================
+    def aplicar_descuento(self, nombre, porcentaje):
+        producto = self.buscar_producto(nombre)
+
+        nuevo_precio = producto.precio * (1 - porcentaje / 100)
+
+        producto.actualizar_precio(nuevo_precio)
