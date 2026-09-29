@@ -48,9 +48,23 @@ Existen diferentes tipos de test doubles, entre ellos los Dummy, Stub, Mock, Fak
 
 4)
 - Defina usando palabras propias y según la práctica realizada qué es un fixture. 
-- ¿Qué ventajas ve en el uso de fixtures? ¿Qué enfoque de diseño de pruebas estaríamos 
-aplicando (caja negra/blanca)? 
+
+Un ***fixture*** nos ayuda a preparar todo lo que vamos a necesitar antes de correr cada prueba. En nuestro caso usamos el método setUp() de unittest para armar una tienda con productos lista para probar. 
+
+- ¿Qué ventajas ve en el uso de fixtures? 
+
+Esto nos permite no repetir código en cada test, mantenemos las pruebas más ordenadas y nos aseguramos de que cada una empiece desde cero con su propio entorno.
+
+- ¿Qué enfoque de diseño de pruebas estaríamos aplicando (caja negra/blanca)?
+
+En las pruebas realizadas predomina el enfoque de caja negra, porque se verifica el comportamiento observable de los métodos de la clase Tienda, como agregar, buscar y eliminar productos, sin comprobar directamente su implementación interna. El método setUp() solamente prepara los datos iniciales para ejecutar las pruebas.
+
 - Explique los conceptos de Setup y Teardown en testing. 
+
+**Setup** es la etapa en la que se prepara el entorno necesario para ejecutar una prueba; en unittest se implementa mediante ***setUp()***. 
+**Teardown** es la etapa de limpieza posterior a la prueba y se implementa mediante ***tearDown()***. 
+
+En este trabajo usamos setUp() para crear una tienda con productos antes de cada test. No necesitamos un tearDown() porque no utilizamos recursos externos que deban cerrarse o liberarse manualmente.
 
 
 5)
