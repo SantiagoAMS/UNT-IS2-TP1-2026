@@ -69,5 +69,13 @@ En este trabajo usamos setUp() para crear una tienda con productos antes de cada
 
 5)
 - ¿Realizó una prueba de cobertura completa? ¿Qué tipo de cobertura utilizó? 
+
+No. Las pruebas comprueban los comportamientos definidos en los casos de prueba, pero pueden quedar sentencias, condiciones o excepciones sin ejecutar. Por lo que no se realizo una  cobertura completa, pero sí suficiente para garantizar que las funcionalidades críticas y las excepciones se comporten como se espera. Tampoco hemos probado todos los escenarios posibles.
+
+Con los tests actuales verificamos principalmente comportamientos funcionales.  Se alcanzó cobertura de sentencias y ramas sobre las clases Producto y Tienda, porque verificamos que las líneas y condiciones principales se ejecuten. Además, hicimos cobertura de excepciones, comprobamos que se lancen los errores correctos en situaciones inválidas.
+
+
 - ¿Puede describir una situación de desarrollo para este caso en donde se plantee pruebas de 
 integración ascendente? Describa la situación. 
+
+Probar primero Producto.actualizar_precio(), luego los métodos de Tienda que buscan y modifican productos y, finalmente, integrar esas funcionalidades con calcular_total_carrito().

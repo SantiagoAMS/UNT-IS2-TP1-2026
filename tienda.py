@@ -28,3 +28,14 @@ class Tienda:
         nuevo_precio = producto.precio * (1 - porcentaje / 100)
 
         producto.actualizar_precio(nuevo_precio)
+# ==================================================================
+# PUNTO 5
+# ==================================================================
+    def calcular_total_carrito(self, lista_nombres):
+        total = 0
+
+        for nombre in lista_nombres:
+            producto = self.buscar_producto(nombre)
+            total += producto.precio
+
+        return total

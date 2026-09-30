@@ -86,14 +86,42 @@ class TestTienda(unittest.TestCase):
     # ==========================================
     def test_aplicar_descuento(self):
         producto_mock = Mock()
-        producto_mock.nombre = "Escritorio gamer"
-        producto_mock.precio = 150000
+        producto_mock.nombre = "Otro producto"
+        producto_mock.precio = 100000
 
         self.tienda.agregar_producto(producto_mock)
 
-        self.tienda.aplicar_descuento("Escritorio gamer", 20)
+        self.tienda.aplicar_descuento("Otro producto", 20)
 
         producto_mock.actualizar_precio.assert_called_once_with(80000)
+    
+    # ===========================================
+    # PUNTO 5
+    # ===========================================
+    def test_calcular_total_carrito(self):
+        carrito = [
+            "Escritorio gamer",
+            "Ryzen 7 5700x",
+            "Giftcard Google Play 20USD"
+        ]
 
+        total = self.tienda.calcular_total_carrito(carrito)
+
+        self.assertEqual(total, 495000)
+
+
+    def test_integracion_descuento_y_total_carrito(self):
+        carrito = [
+            "Escritorio gamer",
+            "Ryzen 7 5700x",
+            "Giftcard Google Play 20USD"
+        ]
+
+        self.tienda.aplicar_descuento("Escritorio gamer", 20)
+
+        total = self.tienda.calcular_total_carrito(carrito)
+
+        self.assertEqual(total, 465000)
+        
 if __name__ == "__main__":
     unittest.main()
