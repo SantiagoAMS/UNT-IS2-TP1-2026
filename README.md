@@ -5,10 +5,37 @@
 - Sanchez Molina Camila Fernanda
 
 ## Como correr los tests
-Escribir en la terminal:
 
+a) Ubicar todos los archivos en el mismo directorio
+
+b) Escribir segun el test a realizar:
+
+- Ejecutar todos los tests del proyecto
 ```
 python -m unittest
+```
+
+- Ejecuta todos los tests del proyecto (modo detallado)
+```
+python -m unittest -v
+```
+- Ejecuta todos los tests de un archivo individual (ejemplo: tests de la tienda)
+```
+python -m unittest -v test_tienda
+```
+- Ejecuta todos los tests de una clase (si el archivo contuviera varias clases)
+```
+python -m unittest -v test_tienda.TestTienda
+```
+- Ejecuta todos los tests para una funcion (`<funcion>`) especifica para una clase especifica (ejemplo: tests de la tienda)
+```
+python -m unittest -v test_tienda.TestTienda.<funcion>
+```
+
+- Permite ver el porcentaje de cobertura (requiere instalar `coverage`)
+```
+# Se puede instalar coverage con "pip install coverage"
+coverage report -m
 ```
 
 ## Preguntas conceptuales
